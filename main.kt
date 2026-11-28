@@ -499,19 +499,19 @@ private class Calculator {
                         println("History cleared.")
                     }
 
-                    "variables" -> showVariables() //this is where we focus on
+                    "variables" -> showVariables() //this is where we focus on, everything a menu first, so real code later
 
                     "clearvars" -> {
                         variables.clear()
                         variables["pi"] = PI
                         variables["e"] = E
-                        println("Variables cleared.")
+                        println("Variables cleared.") //pi and e are always added on creation of a calculator
                     }
 
                     "test" -> runTests()
                     "experiments" -> runExperiments()
 
-                    else -> println(evaluateLine(line))
+                    else -> println(evaluateLine(line)) //actual thing
                 }
             } catch (e: CalculatorException) {
                 println("Error: ${e.message}")
