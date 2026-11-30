@@ -524,9 +524,9 @@ private class Calculator {
     }
 
     private fun evaluateLine(line: String): String {
-        val assignment = Regex(
+        val assignment = Regex( //Regex() creates a regular expression object. 
             "^([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*(.+)$"
-        ).matchEntire(line) //Regex() creates a regular expression object. 
+        ).matchEntire(line) //returns MatchResult? object, therefore assignment = MatchResult? (string value, list of string groups, other irrelevant info)
         //argument is a string
         //^ start () grouping 
         //[]first char must be a-z or A-Z or  _ (cant be whitespace because we already trimmed)
@@ -540,10 +540,9 @@ private class Calculator {
         // var = characters
         //MUST always be var = something, we save vars till reset
 
-        
-        if (assignment != null) {
-            val name = assignment.groupValues[1]
-            val expressionText = assignment.groupValues[2]
+        if (assignment != null) { 
+            val name = assignment.groupValues[1] //groups are only when we use parenthesis whats why the operators arent in groups
+            val expressionText = assignment.groupValues[2] //
 
             if (name == "pi" || name == "e") {
                 throw CalculatorException(
