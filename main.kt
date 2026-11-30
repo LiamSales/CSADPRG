@@ -526,8 +526,21 @@ private class Calculator {
     private fun evaluateLine(line: String): String {
         val assignment = Regex(
             "^([a-zA-Z_][a-zA-Z0-9_]*)\\s*=\\s*(.+)$"
-        ).matchEntire(line)
+        ).matchEntire(line) //Regex() creates a regular expression object. 
+        //argument is a string
+        //^ start () grouping 
+        //[]first char must be a-z or A-Z or  _ (cant be whitespace because we already trimmed)
+        // stalgcm saying next char can be zero or more a-z A-Z 0-9 _
+        // \\s* zero or more whitespace
+        // \\s represents \s in the actual regex because Kotlin strings use backslashes as escape characters.
+        // = literal equals sign
+        //(.+) group containing one or more characters
+        //$ end of string
 
+        // var = characters
+        //MUST always be var = something, we save vars till reset
+
+        
         if (assignment != null) {
             val name = assignment.groupValues[1]
             val expressionText = assignment.groupValues[2]
