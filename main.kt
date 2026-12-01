@@ -542,7 +542,7 @@ private class Calculator {
 
         if (assignment != null) { 
             val name = assignment.groupValues[1] //groups are only when we use parenthesis whats why the operators arent in groups
-            val expressionText = assignment.groupValues[2] //
+            val expressionText = assignment.groupValues[2]
 
             if (name == "pi" || name == "e") {
                 throw CalculatorException(
@@ -551,15 +551,18 @@ private class Calculator {
             }
 
             val value = calculate(expressionText)
-            variables[name] = value
+            variables[name] = value //throw away expression text and save variables as double(?)
 
-            val result = format(value)
-            history.add(HistoryEntry(line, result))
+            //can distribute? i dont think so
+            //when assigning var to var its not an interface , var becomes key value pair
+
+            val result = format(value) //to string
+            history.add(HistoryEntry(line, result)) //clean trimmed input, result in string
 
             return "$name = $result"
         }
 
-        val value = calculate(line)
+        val value = calculate(line) //didnt we just do this???
         val result = format(value)
 
         history.add(HistoryEntry(line, result))
