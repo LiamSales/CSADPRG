@@ -376,7 +376,7 @@ private class Evaluator(
             is VariableExpression -> { //evaluate is our only necessary function so why werent variables declared in here? i assume we will call evaluate more than once, thats a turning point
                 variables[expression.name] //assume variables is already properly declared and string double, not double? so all have names and values
                     ?: throw CalculatorException(
-                        "Unknown variable '${expression.name}'"
+                        "Unknown variable '${expression.name}'" //so we can never do unknown variables
                     )
             } //when expression is variable (and were sure of that) 
             //IF THE VARIABLE IS NON NULL THEN WE GET RESULT = NAME; WHEN ITS NULL, IT BECOMES EQUAL TO THE THROW CALCULATOR EXPRESSION (SO WE CAN CALL RESULT AS A EXCEPTION???)
@@ -553,7 +553,7 @@ private class Calculator {
             val value = calculate(expressionText)
             variables[name] = value //throw away expression text and save variables as double(?)
 
-            //can distribute? i dont think so
+            //can distribute no because we finish the parenthesis first. no shortcuts
             //when assigning var to var its not an interface , var becomes key value pair
 
             val result = format(value) //to string
@@ -562,18 +562,18 @@ private class Calculator {
             return "$name = $result"
         }
 
-        val value = calculate(line) //didnt we just do this???
-        val result = format(value)
+        val value = calculate(line) //this is if theres no variable assignment (but we can still use variables) // its always a double
+        val result = format(value) //string
 
-        history.add(HistoryEntry(line, result))
-        return result
+        history.add(HistoryEntry(line, result)) //string, string
+        return result //string
     }
 
     private fun calculate(source: String): Double {
         val tokens = Lexer(source).tokenize()
         val expression = Parser(tokens).parse()
 
-        return Evaluator(variables).evaluate(expression)
+        return Evaluator(variables).evaluate(expression) //give the map (which is common) and a single instance of experssion (temporary)
     }
 
     private fun showHistory() {
@@ -598,7 +598,7 @@ private class Calculator {
         variables.toSortedMap().forEach { (name, value) ->
             println("$name = ${format(value)}")
         }
-    }
+    } //how does the sorting work??
 
     private fun showHelp() {
         println(
