@@ -598,7 +598,7 @@ private class Calculator {
         variables.toSortedMap().forEach { (name, value) ->
             println("$name = ${format(value)}")
         }
-    } //how does the sorting work??
+    } //sort the names. them sor the values, it gets sorted permanently
 
     private fun showHelp() {
         println(
@@ -626,138 +626,6 @@ private class Calculator {
             """.trimIndent()
         )
     }
-
-    // ========================================================
-    // 7. KOTLIN CONCEPT EXPERIMENTS
-    // ========================================================
-
-    private fun runExperiments() {
-        println("=== Kotlin Concept Experiments ===")
-
-        // Type inference: Kotlin infers List<Int>.
-        val numbers = listOf(1, 2, 3, 4, 5)
-
-        // Higher-order function: map receives a lambda.
-        val squares = numbers.map { it * it }
-
-        println("map: $numbers -> $squares")
-
-        // Immutable list vs mutable list.
-        val immutableList = listOf(1, 2, 3)
-        val mutableList = mutableListOf(1, 2, 3)
-
-        mutableList.add(4)
-
-        println("listOf: $immutableList")
-        println("mutableListOf after add: $mutableList")
-
-        // Recursion vs iteration.
-        println("recursive factorial(5): ${factorialRecursive(5)}")
-        println("iterative factorial(5): ${factorialIterative(5)}")
-
-        // Closure: the lambda captures multiplier.
-        val multiplier = 3
-        val multiplyByThree: (Int) -> Int = {
-            it * multiplier
-        }
-
-        println(
-            "closure: multiplyByThree(7) = ${multiplyByThree(7)}"
-        )
-
-        println()
-        println("Further experiments to implement:")
-        println("- Compare sealed interfaces with abstract classes.")
-        println("- Compare exceptions with explicit result types.")
-        println("- Compare recursive and iterative AST evaluation.")
-        println("- Benchmark parsing separately from evaluation.")
-        println("- Profile JVM allocation and garbage collection.")
-        println("- Compare mutable and immutable variable environments.")
-    }
-
-    private fun factorialRecursive(n: Int): Long {
-        require(n >= 0)
-
-        return if (n <= 1) {
-            1L
-        } else {
-            n * factorialRecursive(n - 1)
-        }
-    }
-
-    private fun factorialIterative(n: Int): Long {
-        require(n >= 0)
-
-        var result = 1L
-
-        for (i in 2..n) {
-            result *= i.toLong()
-        }
-
-        return result
-    }
-
-    // ========================================================
-    // 8. AUTOMATED TESTS
-    // ========================================================
-
-    private fun runTests() {
-        data class TestCase(
-            val input: String,
-            val expected: Double
-        )
-
-        val cases = listOf(
-            TestCase("2 + 3", 5.0),
-            TestCase("10 - 4", 6.0),
-            TestCase("5 * 6", 30.0),
-            TestCase("20 / 4", 5.0),
-            TestCase("10 % 3", 1.0),
-            TestCase("2 ^ 8", 256.0),
-            TestCase("2 + 3 * 4", 14.0),
-            TestCase("(2 + 3) * 4", 20.0),
-            TestCase("2 ^ 3 ^ 2", 512.0),
-            TestCase("-2^2", -4.0),
-            TestCase("-5 * 2", -10.0),
-            TestCase("sqrt(25)", 5.0),
-            TestCase("abs(-10)", 10.0),
-            TestCase("sin(pi / 2)", 1.0)
-        )
-
-        var passed = 0
-
-        for (test in cases) {
-            try {
-                val tokens = Lexer(test.input).tokenize()
-                val ast = Parser(tokens).parse()
-
-                val actual = Evaluator(
-                    mapOf("pi" to PI, "e" to E)
-                ).evaluate(ast)
-
-                if (abs(actual - test.expected) < 1e-9) {
-                    passed++
-                    println("PASS: ${test.input}")
-                } else {
-                    println(
-                        "FAIL: ${test.input}, expected " +
-                            "${test.expected}, got $actual"
-                    )
-                }
-            } catch (e: Exception) {
-                println(
-                    "FAIL: ${test.input}, ${e.message}"
-                )
-            }
-        }
-
-        println("$passed/${cases.size} tests passed.")
-    }
-
-    // ========================================================
-    // 9. NUMBER FORMATTING
-    // ========================================================
-
     private fun format(value: Double): String {
         if (value == 0.0) return "0"
 
@@ -766,10 +634,6 @@ private class Calculator {
             .toPlainString()
     }
 }
-
-// ============================================================
-// 10. PROGRAM ENTRY POINT
-// ============================================================
 
 fun main() {
     Calculator().run()
