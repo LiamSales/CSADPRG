@@ -2,8 +2,8 @@
 package main
 
 import (
-	"bufio"
-	"fmt"
+	"bufio" //io
+	"fmt" // Prints outputs, prompts, and formatted error messages to the console.
 	"math"
 	"os"
 	"regexp"
@@ -22,9 +22,11 @@ type Token struct {
 }
 
 type Lexer struct {
-	input string
+	input string //these are 100% user defined identifiers, variable names actually
 	pos   int
 }
+
+//same as kotlin with map, type, content
 
 func (l *Lexer) Tokenize() ([]Token, error) {
 	tokens := []Token{}
