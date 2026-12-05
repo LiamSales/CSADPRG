@@ -13,9 +13,6 @@ import (
 	"unicode"
 )
 
-// Calculator language study: lexer, recursive-descent parser, AST,
-// evaluator, mutable environment, history, tests, and concept experiments.
-
 type Token struct {
 	Kind string
 	Text string
@@ -28,7 +25,10 @@ type Lexer struct {
 
 //same as kotlin with map, type, content
 
-func (l *Lexer) Tokenize() ([]Token, error) {
+func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to *lexer pointer; captializing method name makes it public Tokenize.
+//[]Token, error are our return types
+//In Go, methods are written outside the struct, so you explicitly pass in the instance at the beginning. You use l.pos where you would normally write this.pos in Java
+	// so lexer is the class with these attached to it, and we do * so we modify the exact instance of the struct not the copy
 	tokens := []Token{}
 	for l.pos < len(l.input) {
 		r := rune(l.input[l.pos])
