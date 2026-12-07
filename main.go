@@ -25,6 +25,7 @@ type Lexer struct {
 
 //same as kotlin with map, type, content
 
+// func name (int parameter,s) (returntype,s) {return 1, return 2} ...... yes multiple returntype*
 func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to *lexer pointer; captializing method name makes it public Tokenize.
 //[]Token, error are our return types
 //In Go, methods are written outside the struct, so you explicitly pass in the instance at the beginning. You use l.pos where you would normally write this.pos in Java
@@ -33,10 +34,13 @@ func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to 
 	//kt doesnt have pointers so lets get back to this
 	
 	tokens := []Token{} // := type inference (new concept not in kotlin)
+	// if we declare with var we need a datatype
+	// if we use inference then we get the default of what it looks like .0 for float, etc, but say we want a float64, or if we dont know the value yet
+	// by default var values are 0, "", false
 	
 	for l.pos < len(l.input) {
 		r := rune(l.input[l.pos])
-		if unicode.IsSpace(r) {
+		if unicode.IsSpace(r) { //no parenthesis for conditionals; btw we can declare vars in the codition then ; condition
 			l.pos++
 			continue
 		}
@@ -56,7 +60,8 @@ func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to 
 			}
 			text := l.input[start:l.pos]
 			if text == "." {
-				return nil, fmt.Errorf("invalid number '.'")
+				return nil, fmt.Errorf("invalid number '.'") //nil means no error
+				//error is a plain value dwelling among the code so we can handle it where it happens, its tangible
 			}
 			if _, err := strconv.ParseFloat(text, 64); err != nil {
 				return nil, fmt.Errorf("invalid number %q", text)
@@ -66,7 +71,7 @@ func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to 
 		}
 		if unicode.IsLetter(r) || r == '_' {
 			start := l.pos
-			for l.pos < len(l.input) {
+			for l.pos < len(l.input) { //while does not exist, only forloops
 				c := rune(l.input[l.pos])
 				if unicode.IsLetter(c) || unicode.IsDigit(c) || c == '_' {
 					l.pos++
@@ -222,7 +227,7 @@ func (p *Parser) power() (Expr, error) {
 		}
 		return Binary{left, "^", right}, nil
 	}
-	return left, nil
+	return left, nil 
 }
 
 func (p *Parser) primary() (Expr, error) {
@@ -542,3 +547,5 @@ func (c *Calculator) Run() {
 func main() {
 	NewCalculator().Run()
 }
+
+//not here i think but defer() is for asynch, place it anywhwere in the funciton and itll be the last to execute in the local scope
