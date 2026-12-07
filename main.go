@@ -29,7 +29,11 @@ func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to 
 //[]Token, error are our return types
 //In Go, methods are written outside the struct, so you explicitly pass in the instance at the beginning. You use l.pos where you would normally write this.pos in Java
 	// so lexer is the class with these attached to it, and we do * so we modify the exact instance of the struct not the copy
-	tokens := []Token{}
+
+	//kt doesnt have pointers so lets get back to this
+	
+	tokens := []Token{} // := type inference (new concept not in kotlin)
+	
 	for l.pos < len(l.input) {
 		r := rune(l.input[l.pos])
 		if unicode.IsSpace(r) {
