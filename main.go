@@ -25,10 +25,14 @@ type Lexer struct {
 
 //same as kotlin with map, type, content
 
-// func name (int parameter,s) (returntype,s) {return 1, return 2} ...... yes multiple returntype*
+// func (optional reciever) name (int parameter,s) (returntype,s) {return 1, return 2} ...... yes multiple returntype*
+
 func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to *lexer pointer; captializing method name makes it public Tokenize.
+//reciever so like we can link funcitons to different structs (NO CLASSES) anywhere in the code
+	
 //[]Token, error are our return types
 //In Go, methods are written outside the struct, so you explicitly pass in the instance at the beginning. You use l.pos where you would normally write this.pos in Java
+	
 	// so lexer is the class with these attached to it, and we do * so we modify the exact instance of the struct not the copy
 
 	//kt doesnt have pointers so lets get back to this
@@ -37,18 +41,24 @@ func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to 
 	// if we declare with var we need a datatype
 	// if we use inference then we get the default of what it looks like .0 for float, etc, but say we want a float64, or if we dont know the value yet
 	// by default var values are 0, "", false
+
+	//so we have a dynamically sized list []token of the class; and its {} empty
 	
-	for l.pos < len(l.input) {
-		r := rune(l.input[l.pos])
+	for l.pos < len(l.input) { //for position int in our string
+		r := rune(l.input[l.pos]) // rune is a built-in type alias for int32; int 32 for multi byte characters, like char but we can handle any utf, in the case that theyre larger than a byte
+		//rune of the pos on the string
+		
 		if unicode.IsSpace(r) { //no parenthesis for conditionals; btw we can declare vars in the codition then ; condition
 			l.pos++
 			continue
-		}
-		if (r >= '0' && r <= '9') || r == '.' {
-			start := l.pos
-			dot := false
-			for l.pos < len(l.input) {
-				c := l.input[l.pos]
+		} //skip when whitespace
+
+		
+		if (r >= '0' && r <= '9') || r == '.' { //ok if r is a number of decimal point
+			start := l.pos //define the start (locally)
+			dot := false 
+			for l.pos < len(l.input) { //l.pos didnt change, keep going to l.input
+				c := l.input[l.pos] //temp var
 				if c >= '0' && c <= '9' {
 					l.pos++
 				} else if c == '.' && !dot {
@@ -58,6 +68,7 @@ func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to 
 					break
 				}
 			}
+			
 			text := l.input[start:l.pos]
 			if text == "." {
 				return nil, fmt.Errorf("invalid number '.'") //nil means no error
