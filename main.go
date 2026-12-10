@@ -45,36 +45,46 @@ func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to 
 	//so we have a dynamically sized list []token of the class; and its {} empty
 	
 	for l.pos < len(l.input) { //for position int in our string
+
+		//like kotlin we and go by each non whitespace and assign them
+		
 		r := rune(l.input[l.pos]) // rune is a built-in type alias for int32; int 32 for multi byte characters, like char but we can handle any utf, in the case that theyre larger than a byte
 		//rune of the pos on the string
 		
 		if unicode.IsSpace(r) { //no parenthesis for conditionals; btw we can declare vars in the codition then ; condition
 			l.pos++
 			continue
-		} //skip when whitespace
+		} //increment first then continue to next token
 
 		
 		if (r >= '0' && r <= '9') || r == '.' { //ok if r is a number of decimal point
+			
 			start := l.pos //define the start (locally)
 			dot := false 
+			
 			for l.pos < len(l.input) { //l.pos didnt change, keep going to l.input
-				c := l.input[l.pos] //temp var
+				c := l.input[l.pos] //temp var, destroyed per iteration
 				if c >= '0' && c <= '9' {
-					l.pos++
+					l.pos++ //if number then next next next until forloop ends
 				} else if c == '.' && !dot {
 					dot = true
-					l.pos++
+					l.pos++ //exactly one decimal
 				} else {
 					break
 				}
-			}
+			} //so we just reach the end
 			
-			text := l.input[start:l.pos]
-			if text == "." {
-				return nil, fmt.Errorf("invalid number '.'") //nil means no error
+			text := l.input[start:l.pos] //slice from start to position, string of multiple runes
+			
+			if text == "." { //ONLY a decimal??
+				return nil, fmt.Errorf("invalid number '.'") //we return nil on pointers on failure, nil for the pointer if something goes wrong
 				//error is a plain value dwelling among the code so we can handle it where it happens, its tangible
-			}
-			if _, err := strconv.ParseFloat(text, 64); err != nil {
+
+				//remember our return value is pointer (an array is a pointer), error
+			}//so on correct cases, AT LEAST ONE NIL, LEFT (BAD) or RIGHT (GOOD)
+			
+			if _, err := strconv.ParseFloat(text, 64); err != nil { //underscore is a blank identifier  
+				//write-only placeholder that tells the compiler to intentionally ignore a value. we care only about error, not the nil (pointer)
 				return nil, fmt.Errorf("invalid number %q", text)
 			}
 			tokens = append(tokens, Token{"NUMBER", text})
