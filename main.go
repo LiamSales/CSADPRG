@@ -83,7 +83,13 @@ func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to 
 				//remember our return value is pointer (an array is a pointer), error
 			}//so on correct cases, AT LEAST ONE NIL, LEFT (BAD) or RIGHT (GOOD)
 			
-			if _, err := strconv.ParseFloat(text, 64); err != nil { //underscore is a blank identifier  
+			if _, err := strconv.ParseFloat(text, 64); err != nil { //underscore is a blank identifier, because our return values are 2
+				//declaring a variable you don't use causes a compiler error
+				
+				//discard the number only look at the error
+				//convert the string into float64
+				// if err is not nil
+				
 				//write-only placeholder that tells the compiler to intentionally ignore a value. we care only about error, not the nil (pointer)
 				return nil, fmt.Errorf("invalid number %q", text)
 			}
