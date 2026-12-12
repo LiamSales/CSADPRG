@@ -114,11 +114,15 @@ func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to 
 
 		//we continued, so this would be a first encounter at the next iteration
 		
-		kind := map[byte]string{
+		kind := map[byte]string{ //declare map
 			'+': "PLUS", '-': "MINUS", '*': "STAR", '/': "SLASH",
 			'%': "PERCENT", '^': "CARET", '(': "LPAREN",
 			')': "RPAREN", ',': "COMMA",
-		}[l.input[l.pos]] //declare map
+		}[l.input[l.pos]] //Take the character we found in pos [[]]... then match it to the map, save it in kind
+
+//Once this whole line finishes, the map is thrown away, so its redeclared every time
+
+//kind is the only thing we want. its a string holding the value
 		
 		if kind == "" {
 			return nil, fmt.Errorf("unexpected character %q", l.input[l.pos])
