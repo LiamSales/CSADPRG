@@ -87,14 +87,16 @@ func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to 
 				//declaring a variable you don't use causes a compiler error
 				
 				//discard the number only look at the error
-				//convert the string into float64
-				// if err is not nil
+				//convert the string into float64 (if you somehow cant convert using this predef func)
+				//if err is not nil, then there IS an error (non-null error) therefore , return nil value,error
 				
 				//write-only placeholder that tells the compiler to intentionally ignore a value. we care only about error, not the nil (pointer)
 				return nil, fmt.Errorf("invalid number %q", text)
 			}
+			
 			tokens = append(tokens, Token{"NUMBER", text})
-			continue
+			//but if theres no error when converting, send this text to tokens, we have one token
+			continue // next char (forloop for whole input again)
 		}
 		if unicode.IsLetter(r) || r == '_' {
 			start := l.pos
@@ -108,12 +110,16 @@ func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to 
 			}
 			tokens = append(tokens, Token{"IDENT", l.input[start:l.pos]})
 			continue
-		}
+		}// no need to error check typesafety because we already know its a string
+
+		//we continued, so this would be a first encounter at the next iteration
+		
 		kind := map[byte]string{
 			'+': "PLUS", '-': "MINUS", '*': "STAR", '/': "SLASH",
 			'%': "PERCENT", '^': "CARET", '(': "LPAREN",
 			')': "RPAREN", ',': "COMMA",
-		}[l.input[l.pos]]
+		}[l.input[l.pos]] //declare map
+		
 		if kind == "" {
 			return nil, fmt.Errorf("unexpected character %q", l.input[l.pos])
 		}
