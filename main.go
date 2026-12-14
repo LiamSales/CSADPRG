@@ -135,7 +135,9 @@ func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to 
 
 
 	return append(tokens, Token{"EOF", ""}), nil
-} //then finally return a[ EoF, why append?
+} //then finally return the list, appended with an EOF type token with a value of "", then nil for error
+
+//------------
 
 type Expr interface{ isExpr() }
 
