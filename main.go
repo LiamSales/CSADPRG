@@ -123,10 +123,14 @@ func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to 
 //Once this whole line finishes, the map is thrown away, so its redeclared every time
 
 //kind is the only thing we want. its a string holding the value
+
+//no return yet, so we place the operator, but then we continue, pos still at the operator
 		
 		if kind == "" {
 			return nil, fmt.Errorf("unexpected character %q", l.input[l.pos])
-		}//if empty, skip
+		}//if empty, error, that means expression has no operator
+
+//but what if were doing x=5?
 
 
 		tokens = append(tokens, Token{kind, l.input[l.pos : l.pos+1]})
