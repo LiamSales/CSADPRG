@@ -126,12 +126,16 @@ func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to 
 		
 		if kind == "" {
 			return nil, fmt.Errorf("unexpected character %q", l.input[l.pos])
-		}
+		}//if empty, skip
+
+
 		tokens = append(tokens, Token{kind, l.input[l.pos : l.pos+1]})
 		l.pos++
-	}
+	}//append the operator
+
+
 	return append(tokens, Token{"EOF", ""}), nil
-}
+} //then finally return a[ EoF, why append?
 
 type Expr interface{ isExpr() }
 
