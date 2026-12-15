@@ -1,4 +1,3 @@
-
 package main
 
 import (
@@ -132,7 +131,7 @@ func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to 
 		tokens = append(tokens, Token{kind, l.input[l.pos : l.pos+1]})
 		l.pos++
 	}//append the operator
-	//wouldnt we need to continue, because we should do the next operand???
+	//this is the end of the for loop, no need to continue
 
 
 	return append(tokens, Token{"EOF", ""}), nil
