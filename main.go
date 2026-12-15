@@ -124,18 +124,15 @@ func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to 
 
 //kind is the only thing we want. its a string holding the value
 
-//no return yet, so we place the operator, but then we continue, pos still at the operator
-		
 		if kind == "" {
 			return nil, fmt.Errorf("unexpected character %q", l.input[l.pos])
-		}//if empty, error, that means expression has no operator
-
-//but what if were doing x=5?
-
-
+			}//if empty, error, that means expression has no operator
+		//but what if single pass no kind, just an x=9?
+		
 		tokens = append(tokens, Token{kind, l.input[l.pos : l.pos+1]})
 		l.pos++
 	}//append the operator
+	//wouldnt we need to continue, because we should do the next operand???
 
 
 	return append(tokens, Token{"EOF", ""}), nil
