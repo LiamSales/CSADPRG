@@ -126,24 +126,25 @@ func (l *Lexer) Tokenize() ([]Token, error) { // l is our reference pointing to 
 		if kind == "" {
 			return nil, fmt.Errorf("unexpected character %q", l.input[l.pos])
 			}//if empty, error, that means expression has no operator
-		//but what if single pass no kind, just an x=9?
+		//but what if single pass no kind, just an x=9, then we have a different code for that, chill, diff setting remember
 		
 		tokens = append(tokens, Token{kind, l.input[l.pos : l.pos+1]})
 		l.pos++
 	}//append the operator
 	//this is the end of the for loop, no need to continue
-
+	//itll just keep going until and of input
 
 	return append(tokens, Token{"EOF", ""}), nil
 } //then finally return the list, appended with an EOF type token with a value of "", then nil for error
 
 //------------
 
-type Expr interface{ isExpr() }
+type Expr interface{ isExpr() } //decalre an expression interface like kotlin
 
-type Number struct{ Value float64 }
+type Number struct{ Value float64 } // all numbers are float 64, so basically one attribute, with is expr methods
 
-func (Number) isExpr() {}
+func (Number) isExpr() {} //these are just prototypes (declare in memory before actual content)
+// funct, linked item (NOT POINTER; WE MAKE COPIES EVERY CALL), name {content},  void no return, not even error?
 
 type Variable struct{ Name string }
 
@@ -167,22 +168,30 @@ func (Binary) isExpr() {}
 type Call struct {
 	Name string
 	Args []Expr
-}
+} //this is new, whats a call??
+
+//i assume funcitons, sin(x) type, same as kotlin only one arg though
 
 func (Call) isExpr() {}
 
 type Parser struct {
 	tokens []Token
 	pos    int
-}
+} //list of tokens (already tokenized)
 
 func (p *Parser) current() Token { return p.tokens[p.pos] }
+// same parser, doesnt make a new copy, returns the value at position
+//thats all there is, gets current pos
 
 func (p *Parser) advance() Token {
 	t := p.current()
 	p.pos++
 	return t
-}
+} //next pos, t is equal to the current p (value), incrememnt p
+//ok this is updated universally in memory because p is a *parser
+//p is a pointer,
+
+//study how t updates
 
 func (p *Parser) match(kind string) bool {
 	if p.current().Kind != kind {
