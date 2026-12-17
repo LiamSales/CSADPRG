@@ -184,29 +184,32 @@ func (p *Parser) current() Token { return p.tokens[p.pos] }
 //thats all there is, gets current pos
 
 func (p *Parser) advance() Token {
-	t := p.current()
-	p.pos++
+	t := p.current() //t holds a COPY of the value (holds token contents)
+	p.pos++ //basically i++
 	return t
 } //next pos, t is equal to the current p (value), incrememnt p
 //ok this is updated universally in memory because p is a *parser
 //p is a pointer,
 
-//study how t updates
+//T does not update post increment, t stays as it is, then pos increments, so j.advance() gives us current pval and next pos
+//basically a postfix
 
-func (p *Parser) match(kind string) bool {
-	if p.current().Kind != kind {
-		return false
+//t is not universal (doesnt matter, single use only)
+
+func (p *Parser) match(kind string) bool { //kind is defined here, but token Kind is a string 
+	if p.current().Kind != kind { //if our current token doesnt match the right object type (and this is mapped to string names)
+		return false //return false thats it just return false
 	}
-	p.advance()
+	p.advance() //pos++ will only happen when true
 	return true
 }
 
 func (p *Parser) expect(kind string) error {
-	if !p.match(kind) {
+	if !p.match(kind) { //if we cannot match the kind to a kind we give, give an error
 		return fmt.Errorf("expected %s, found %q", kind, p.current().Text)
 	}
-	return nil
-}
+	return nil //return no error
+} //WHY MATCH AND EXPECT ISNT THAT REDUNDANT???
 
 func (p *Parser) Parse() (Expr, error) {
 	e, err := p.addition()
