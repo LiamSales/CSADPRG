@@ -210,6 +210,10 @@ func (p *Parser) expect(kind string) error {
 	}
 	return nil //return no error
 } //WHY MATCH AND EXPECT ISNT THAT REDUNDANT???
+// dont get why yet but
+//this kills, returns an error, the preivous can just suggest (skip) so if false, prerogative of the caller to dowhats next
+
+// go issue, so if errors are their own objects do we pass them back to the original calling function (main?)
 
 func (p *Parser) Parse() (Expr, error) {
 	e, err := p.addition()
