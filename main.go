@@ -209,14 +209,19 @@ func (p *Parser) expect(kind string) error {
 		return fmt.Errorf("expected %s, found %q", kind, p.current().Text)
 	}
 	return nil //return no error
-} //WHY MATCH AND EXPECT ISNT THAT REDUNDANT???
-// dont get why yet but
+} 
+
 //this kills, returns an error, the preivous can just suggest (skip) so if false, prerogative of the caller to dowhats next
+//return value is an error, so usually the caller funciton would have err := expect(input)
 
 // go issue, so if errors are their own objects do we pass them back to the original calling function (main?)
+//thats if we save them in a variable (keep note of that), then we can always just keep passing
+// but if not, error is simply discarded and main doesnt know what went wrong
 
-func (p *Parser) Parse() (Expr, error) {
-	e, err := p.addition()
+func (p *Parser) Parse() (Expr, error) { 
+	
+	e, err := p.addition() //we get 2 values because addition has has 2 returns
+	
 	if err != nil {
 		return nil, err
 	}
@@ -227,7 +232,9 @@ func (p *Parser) Parse() (Expr, error) {
 }
 
 func (p *Parser) addition() (Expr, error) {
-	e, err := p.multiplication()
+	
+	e, err := p.multiplication() //cascade down
+	
 	if err != nil {
 		return nil, err
 	}
@@ -243,7 +250,9 @@ func (p *Parser) addition() (Expr, error) {
 }
 
 func (p *Parser) multiplication() (Expr, error) {
-	e, err := p.unary()
+	
+	e, err := p.unary() //keep going
+	
 	if err != nil {
 		return nil, err
 	}
@@ -263,15 +272,20 @@ func (p *Parser) multiplication() (Expr, error) {
 }
 
 func (p *Parser) unary() (Expr, error) {
+	
 	if p.current().Kind == "PLUS" || p.current().Kind == "MINUS" {
-		op := p.advance().Text
-		r, err := p.unary()
+		op := p.advance().Text //declare operation, instantiate as current rune (+ or -), then increment pos
+		
+		r, err := p.unary() //done then we call it again until the starting token is no longer an operator
+		
 		if err != nil {
 			return nil, err
-		}
-		return Unary{op, r}, nil
+		} //if there is an error (which comes from our called funciton, we pass it back to main) as discussed
+		
+		return Unary{op, r}, nil //but if theres no error, return exp "Unary{op, r}" what is this, explain.
 	}
-	return p.power()
+	
+	return p.power() //do we return asap? i thought we just call?
 }
 
 func (p *Parser) power() (Expr, error) {
