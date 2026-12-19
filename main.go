@@ -273,19 +273,25 @@ func (p *Parser) multiplication() (Expr, error) {
 
 func (p *Parser) unary() (Expr, error) {
 	
-	if p.current().Kind == "PLUS" || p.current().Kind == "MINUS" {
+	if p.current().Kind == "PLUS" || p.current().Kind == "MINUS" { //the rest are loops this one is an if
+		
 		op := p.advance().Text //declare operation, instantiate as current rune (+ or -), then increment pos
+		//get the operator
+
+		//return unary(op, right) as per the interface
 		
 		r, err := p.unary() //done then we call it again until the starting token is no longer an operator
+
+		//so right, calls itself cancels out the operator
 		
 		if err != nil {
 			return nil, err
 		} //if there is an error (which comes from our called funciton, we pass it back to main) as discussed
 		
-		return Unary{op, r}, nil //but if theres no error, return exp "Unary{op, r}" what is this, explain.
+		return Unary{op, r}, nil //but if theres no error, return exp and these are the parameters (placed in {}) 
 	}
 	
-	return p.power() //do we return asap? i thought we just call?
+	return p.power() //then return power if no unary (its a skip), we skip because if is completely optional
 }
 
 func (p *Parser) power() (Expr, error) {
