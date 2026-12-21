@@ -245,7 +245,7 @@ func (p *Parser) addition() (Expr, error) {
 			return nil, er
 		}
 		e = Binary{e, op, r}
-	}
+	} 
 	return e, nil
 }
 
@@ -295,27 +295,39 @@ func (p *Parser) unary() (Expr, error) {
 }
 
 func (p *Parser) power() (Expr, error) {
-	left, err := p.primary()
+	
+	left, err := p.primary() //primary returns the leftside (base), everything before the caret
+	//basically summarize the whole left side first
+	
 	if err != nil {
 		return nil, err
-	}
+	} //so yeah return the err everytime so we can bring it to main
+	
 	if p.match("CARET") {
 		right, er := p.unary()
 		if er != nil {
 			return nil, er
 		}
-		return Binary{left, "^", right}, nil
+		return Binary{left, "^", right}, nil //return struct{parameters}
 	}
 	return left, nil 
 }
 
+//this is basically where we end, the last recursion before we go back up
+
 func (p *Parser) primary() (Expr, error) {
+	
 	t := p.current()
+	
 	switch t.Kind {
+		
 	case "NUMBER":
 		p.advance()
-		v, _ := strconv.ParseFloat(t.Text, 64)
-		return Number{v}, nil
+		v, _ := strconv.ParseFloat(t.Text, 64) //convert using strconv(string, datatype) (returns v, err) so now the number is an float64
+		return Number{v}, nil //number is defined here, but why not plain, why object needed? so we can attach methods, namely the is exp
+		
+		//then it goes number so it can be placed as parameters for binex
+		
 	case "IDENT":
 		p.advance()
 		if p.match("LPAREN") {
