@@ -303,14 +303,14 @@ func (p *Parser) power() (Expr, error) {
 		return nil, err
 	} //so yeah return the err everytime so we can bring it to main
 	
-	if p.match("CARET") {
-		right, er := p.unary()
+	if p.match("CARET") { //so left (mandatory), caret and right (optional)
+		right, er := p.unary() //if there happens to be a caret, parse the right (why unary rather than addition?)
 		if er != nil {
 			return nil, er
 		}
 		return Binary{left, "^", right}, nil //return struct{parameters}
 	}
-	return left, nil 
+	return left, nil //i forgot , what if theres more?
 }
 
 //this is basically where we end, the last recursion before we go back up
@@ -326,14 +326,14 @@ func (p *Parser) primary() (Expr, error) {
 		v, _ := strconv.ParseFloat(t.Text, 64) //convert using strconv(string, datatype) (returns v, err) so now the number is an float64
 		return Number{v}, nil //number is defined here, but why not plain, why object needed? so we can attach methods, namely the is exp
 		
-		//then it goes number so it can be placed as parameters for binex
+		//then it goes number so it can be placed as parameters for binex, returns back (everything is sorted already as expression {} object
 		
 	case "IDENT":
 		p.advance()
 		if p.match("LPAREN") {
-			args := []Expr{}
-			if p.current().Kind != "RPAREN" {
-				for {
+			args := []Expr{} //declare a list of expressions (empty)
+			if p.current().Kind != "RPAREN" { //as long as its not r paren
+				for { //learn for loop syntax in go
 					a, err := p.addition()
 					if err != nil {
 						return nil, err
