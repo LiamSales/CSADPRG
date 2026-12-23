@@ -328,27 +328,36 @@ func (p *Parser) primary() (Expr, error) {
 		
 		//then it goes number so it can be placed as parameters for binex, returns back (everything is sorted already as expression {} object
 		
-	case "IDENT":
+	case "IDENT": //for both functions an variables
 		p.advance()
-		if p.match("LPAREN") {
+		
+		if p.match("LPAREN") { //this is funcitons only
 			args := []Expr{} //declare a list of expressions (empty)
-			if p.current().Kind != "RPAREN" { //as long as its not r paren
+			
+			if p.current().Kind != "RPAREN" { //as long as its not r paren, for at least 1 parameter
+				
 				for { //learn for loop syntax in go
 					//ok so this is an infinite loop, break is our only hope
 					a, err := p.addition() //call addition, set to a, p is the one that moves
 					if err != nil {
 						return nil, err
 					} //if theres an error return it right away
-					args = append(args, a) // append whatever token is until the {
+					args = append(args, a) // so it appends whatever keeps going
+					
+					// but how do we know it stops at the correct )
+					
 					if !p.match("COMMA") {
-
 						//example, token sin(), advance, if ( ok then if the next kind is not ), we get parse COMPLETELY, so if theres numbers it solves, say it ends at 2
 						//we parse 2 
-						
-						break
+						break 
 					}
 				}
 			}
+
+			//skip here if no parameters
+
+
+			
 			if err := p.expect("RPAREN"); err != nil {
 				return nil, err
 			}
