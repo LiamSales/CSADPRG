@@ -334,12 +334,17 @@ func (p *Parser) primary() (Expr, error) {
 			args := []Expr{} //declare a list of expressions (empty)
 			if p.current().Kind != "RPAREN" { //as long as its not r paren
 				for { //learn for loop syntax in go
-					a, err := p.addition()
+					//ok so this is an infinite loop, break is our only hope
+					a, err := p.addition() //call addition, set to a, p is the one that moves
 					if err != nil {
 						return nil, err
-					}
-					args = append(args, a)
+					} //if theres an error return it right away
+					args = append(args, a) // append whatever token is until the {
 					if !p.match("COMMA") {
+
+						//example, token sin(), advance, if ( ok then if the next kind is not ), we get parse COMPLETELY, so if theres numbers it solves, say it ends at 2
+						//we parse 2 
+						
 						break
 					}
 				}
