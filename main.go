@@ -343,13 +343,22 @@ func (p *Parser) primary() (Expr, error) {
 						return nil, err
 					} //if theres an error return it right away
 					args = append(args, a) // so it appends whatever keeps going
+
+//ok so we parse completely, if theres an addition expression or simply a number, but how does the program know whether its the end of the function, what if it just keeps going after the )
 					
-					// but how do we know it stops at the correct )
+					// chatgpt said addition physically cannot get a ), itll end immediately 
+
+//it CANNOT do postfix
+
+so either number, number+/-number, but no operation with only one operand unless unary
+
+//so it parses this but if it gets sin(5+) it reaches the add part but returns err
 					
 					if !p.match("COMMA") {
-						//example, token sin(), advance, if ( ok then if the next kind is not ), we get parse COMPLETELY, so if theres numbers it solves, say it ends at 2
-						//we parse 2 
 						break 
+//basically loop again, why not just if condition {}
+
+//then the loop will never stop when it reaches the end of the arguments.
 					}
 				}
 			}
