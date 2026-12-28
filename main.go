@@ -169,6 +169,7 @@ type Call struct {
 	Name string
 	Args []Expr
 } //this is new, whats a call??
+//basically a funciton call
 
 //i assume funcitons, sin(x) type, same as kotlin only one arg though
 
