@@ -357,14 +357,16 @@ so either number, number+/-number, but no operation with only one operand unless
 			
 			//skip here if no parameters
 			//declare an err, expect only returns err? YES
+			
 			if err := p.expect("RPAREN"); err != nil {
 				return nil, err
 			} //if err nil, nvm
-			
-			return Call{t.Text, args}, nil
+
+			//so it NEEDS to be a rparen
+			return Call{t.Text, args}, nil //return as a call obj (map) with a list of args as values (pointers)
 		}
 		
-		return Variable{t.Text}, nil
+		return Variable{t.Text}, nil //and if no parenthesis, its simply a variable
 		
 	case "LPAREN":
 		p.advance()
