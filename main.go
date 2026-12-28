@@ -369,20 +369,22 @@ so either number, number+/-number, but no operation with only one operand unless
 		
 		return Variable{t.Text}, nil //and if no parenthesis, its simply a variable
 		
-	case "LPAREN":
+	case "LPAREN": //if just normal grouping (prio)
 		p.advance()
-		e, err := p.addition()
+		e, err := p.addition() //e is whats inside
 		if err != nil {
 			return nil, err
-		}
+		} //return error if there is
 		if err := p.expect("RPAREN"); err != nil {
 			return nil, err
-		}
+		} //error for if it ends, after the whole parse, no r paren
 		return e, nil
 	default:
 		return nil, fmt.Errorf("expected a number, variable, or parenthesized expression")
-	}
+	}//so if anything else, return error
 }
+
+// parsed completely 
 
 type Environment map[string]float64
 type Function func(float64) float64
