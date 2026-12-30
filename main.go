@@ -386,13 +386,19 @@ so either number, number+/-number, but no operation with only one operand unless
 
 // parsed completely 
 
+//typecasting
+
 type Environment map[string]float64
 type Function func(float64) float64
+
+//accepts and returns, idk what it does tho
 
 type Evaluator struct {
 	Vars      Environment
 	Functions map[string]Function
 }
+
+//one set of vars
 
 func NewEvaluator(vars Environment) *Evaluator {
 	return &Evaluator{Vars: vars, Functions: map[string]Function{
