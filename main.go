@@ -388,17 +388,22 @@ so either number, number+/-number, but no operation with only one operand unless
 
 //typecasting
 
+// maps stuff like x to 5, pi to 3.14
 type Environment map[string]float64
 type Function func(float64) float64
 
-//accepts and returns, idk what it does tho
+//its type is a function (yes we can do that, lambda?)
 
 type Evaluator struct {
 	Vars      Environment
 	Functions map[string]Function
-}
+} // universal so ALL variables are here
 
-//one set of vars
+//one set of vars for all code, one set of functions, name, func
+
+//create evaluator, same environment, returns the pointer to what you created
+
+//and the fucntions are all the default functions
 
 func NewEvaluator(vars Environment) *Evaluator {
 	return &Evaluator{Vars: vars, Functions: map[string]Function{
