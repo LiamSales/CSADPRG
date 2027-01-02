@@ -413,10 +413,14 @@ func NewEvaluator(vars Environment) *Evaluator {
 }
 
 func (e *Evaluator) Eval(expr Expr) (float64, error) {
-	var result float64
+	var result float64 //main part, this is what we return 
+
+// declare n, string that being the type
+//what are the types of expression?
+
 	switch n := expr.(type) {
 	case Number:
-		result = n.Value
+		result = n.Value //ezpz return as is if only number (x=5)
 	case Variable:
 		v, ok := e.Vars[n.Name]
 		if !ok {
